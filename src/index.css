@@ -14,11 +14,11 @@ h1{font-size:clamp(22px,3vw,30px);margin:0;font-weight:700;line-height:1.1;displ
 .cur .sw button{border:0;background:none;color:#c4cbd3;padding:9px 14px;border-radius:9px;font:600 15px Onest,sans-serif;cursor:pointer}
 .cur .sw button.on{background:#fff;color:#15191e}
 .cur .pen{color:#c4cbd3}.cur form{display:flex;gap:6px;align-items:center}.cur input{width:110px;font:600 15px Onest,sans-serif;padding:8px;border-radius:8px;border:0}
-body.uzs .s b{font-size:clamp(18px,2.3vw,26px)}body.uzs .f b{font-size:17px}
+
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .s{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px 14px;position:relative}
 .s span{color:#a9b1ba;font-size:14px}
-.s b{display:block;font-size:clamp(22px,3.2vw,34px);font-weight:600;white-space:nowrap}
+.s b{display:block;font-size:clamp(20px,2.4vw,28px);overflow:hidden;text-overflow:ellipsis;font-weight:600;white-space:nowrap}
 .s.big{background:#1d8fe0}.s.big span{color:#d9edff}
 .s .pen{position:absolute;top:8px;right:8px;color:#c4cbd3}
 .s small{display:block;font-size:12px;color:#a9b1ba}.s.big small{color:#d9edff}
@@ -42,7 +42,7 @@ h2{font-size:22px;margin:28px 0 14px;display:flex;align-items:center;gap:10px;fl
 .pp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .f{background:var(--bg);border-radius:10px;padding:6px 10px}
 .f span{font-size:12px;color:var(--mut);display:block}
-.f b{font-size:20px}
+.f b{font-size:18px;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
 .undo{all:unset;color:var(--acc);font-size:13px;cursor:pointer;display:block}
 .pr{display:flex;justify-content:space-between;font-size:15px}
 .pr b{color:var(--pos)}

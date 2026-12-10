@@ -19,9 +19,18 @@ export const dayName = (d: string) => {
 
 export const sumBy = <T,>(arr: T[], f: (x: T) => number) => arr.reduce((a, x) => a + f(x), 0)
 
+/** Сумы коротко: 43,1 млн сум · 860 тыс сум */
+const compactSum = (x: number) => {
+  const f = (n: number) => n.toLocaleString('ru-RU', { maximumFractionDigits: 1 })
+  if (x >= 1e9) return f(x / 1e9) + ' млрд сум'
+  if (x >= 1e6) return f(x / 1e6) + ' млн сум'
+  if (x >= 1e3) return Math.round(x / 1e3).toLocaleString('ru-RU') + ' тыс сум'
+  return Math.round(x) + ' сум'
+}
+
 export const formatMoney = (v: number, currency: Currency, rate: number) => {
   const sign = v < 0 ? '−' : ''
-  if (currency === 'uzs') return sign + Math.abs(Math.round((v * rate) / 1000) * 1000).toLocaleString('ru-RU') + ' сум'
+  if (currency === 'uzs') return sign + compactSum(Math.abs(v * rate))
   return sign + '$' + Math.abs(Math.round(v)).toLocaleString('ru-RU')
 }
 
