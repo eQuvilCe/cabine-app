@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import { useStore } from '../store'
 import { Pencil } from './Pencil'
+import type { View } from '../App'
 
-type Props = { view: 'work' | 'me'; children: ReactNode }
+type Props = { view: View; children: ReactNode }
 
 export function Header({ view, children }: Props) {
-  const { state, update } = useStore()
+  const { state, update, status, signOut } = useStore()
   const [editShop, setEditShop] = useState(false)
   const [editRate, setEditRate] = useState(false)
 
@@ -72,10 +73,20 @@ export function Header({ view, children }: Props) {
               <a href="#me" className={view === 'me' ? 'on' : ''}>
                 Личный кабинет
               </a>
+              {status === 'ready' && (
+                <a href="#log" className={view === 'log' ? 'on' : ''}>
+                  История
+                </a>
+              )}
             </nav>
           </div>
         </div>
-        <div className="sum">{children}</div>
+        {children && <div className="sum">{children}</div>}
+        {status === 'ready' && (
+          <button className="out-btn" onClick={signOut}>
+            Выйти
+          </button>
+        )}
       </div>
     </header>
   )
