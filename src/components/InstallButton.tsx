@@ -44,7 +44,7 @@ export function InstallButton() {
 
   return (
     <div className="inst">
-      <button className="sell" onClick={click}>
+      <button type="button" className="sell" onClick={click}>
         📲 Установить приложение
       </button>
       {hint && (
