@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { useStore } from "../store";
 import { Pencil } from "./Pencil";
 import { InstallButton } from "./InstallButton";
+import { PasswordChange } from "./PasswordChange";
 import type { View } from "../App";
 
 type Props = { view: View; children: ReactNode };
@@ -111,9 +112,12 @@ export function Header({ view, children }: Props) {
         <InstallButton />
         {children && <div className="sum">{children}</div>}
         {status === "ready" && (
-          <button className="out-btn" onClick={signOut}>
-            Выйти
-          </button>
+          <div className="acc">
+            <PasswordChange />
+            <button className="out-btn" onClick={signOut}>
+              Выйти
+            </button>
+          </div>
         )}
       </div>
     </header>

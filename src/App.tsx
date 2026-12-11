@@ -4,7 +4,6 @@ import { Toast } from './components/Toast'
 import { WorkCabinet, WorkKpis } from './work/WorkCabinet'
 import { PersonalCabinet, PersonalKpis, type Period } from './me/PersonalCabinet'
 import { Login } from './components/Login'
-import { PasswordFooter } from './components/PasswordFooter'
 import { HistoryLog } from './log/HistoryLog'
 import { useStore } from './store'
 import type { InvestorFilter } from './types'
@@ -51,7 +50,6 @@ export default function App() {
           <HistoryLog />
         )}
       </main>
-      <PasswordFooter />
       <Toast />
     </>
   )

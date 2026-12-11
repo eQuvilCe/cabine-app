@@ -136,4 +136,4 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .hl p{margin:4px 0 0}
 .hl.insert .top>b{color:var(--pos)}.hl.delete .top>b{color:var(--neg)}
 .inst{margin:12px 0 0}.inst .sell{min-height:42px;font-size:15px}.inst p{margin:8px 0 0;font-size:14px;color:#a9b1ba}.login .inst{margin:0}.login .inst .sell{width:100%;background:none;border:1px solid var(--line);color:var(--ink)}.login .inst p{color:var(--mut)}
-.pwf{padding-top:24px;padding-bottom:40px}.pwf .out-btn{color:var(--mut);margin:0 auto}.pwf form{max-width:380px;margin:0 auto}.pwf h3{margin:0}.pwb{display:flex;gap:8px}.pwb .sell{flex:1}.pwf .bad,.pwf .okm{text-align:center;font-size:14px;margin:0 0 10px}.pwf .bad{color:var(--neg)}.okm{color:var(--pos)}
+.acc{display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px}.acc .out-btn{margin:0}.pwc{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pwc form{display:flex;gap:6px}.pwc .in{min-height:38px;width:180px}.pwc .sell,.pwc .ghost{min-height:38px;font-size:14px;padding:0 12px}.pwc .ghost{color:#a9b1ba}.pwc .okm{color:#40d18a;font-size:13px}.pwc .bad{color:#ff7a7a;font-size:13px}
