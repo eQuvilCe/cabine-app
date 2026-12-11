@@ -12,7 +12,6 @@ export type Period = 1 | 7 | 30
 const WHO_PRESETS = [
   'SKLAD',
   'RASXODLARIM',
-  
   'ASILBEK',
   'EZOZA',
   'ABDURAXMON',
