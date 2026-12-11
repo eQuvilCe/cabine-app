@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Pencil } from '../components/Pencil'
-import { useMoney, useStore } from '../store'
+import { useStore } from '../store'
 import type { Entry, EntryType } from '../types'
-import { dayName, sumBy, today } from '../utils'
+import { dayName, formatSum, sumBy, today } from '../utils'
 
 /** Все записи за период, сгруппированные по дням; каждую можно поправить карандашом */
 export function History({ entries }: { entries: Entry[] }) {
   const { update } = useStore()
-  const money = useMoney()
+  const money = formatSum
   const [editing, setEditing] = useState<number | null>(null)
   const days = [...new Set(entries.map((x) => x.date))].sort().reverse()
 

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Kpi } from '../components/Kpi'
-import { useMoney, useStore } from '../store'
+import { useStore } from '../store'
 import type { Entry, EntryType } from '../types'
-import { daysAgo, newId, sumBy, today } from '../utils'
+import { daysAgo, formatSum, formatSumShort, newId, sumBy, today } from '../utils'
 import { DayChart } from './DayChart'
 import { History } from './History'
 
@@ -32,16 +32,15 @@ const total = (arr: Entry[], type: EntryType) => sumBy(arr.filter((x) => x.type 
 
 export function PersonalKpis({ period }: { period: Period }) {
   const { state } = useStore()
-  const money = useMoney()
   const F = inPeriod(state.entries, period)
   const T = inPeriod(state.entries, 1)
   const pl = periodLabel(period)
   return (
     <>
-      <Kpi label={`Пришло ${pl}`} value={total(F, 'in')} />
-      <Kpi label={`Ушло ${pl}`} value={total(F, 'out')} />
-      <Kpi label={`Осталось ${pl}`} value={total(F, 'in') - total(F, 'out')} />
-      <Kpi label="Сегодня ушло" value={total(T, 'out')} sub={`пришло ${money(total(T, 'in'))}`} big />
+      <Kpi label={`Пришло ${pl}`} value={total(F, 'in')} format={formatSumShort} />
+      <Kpi label={`Ушло ${pl}`} value={total(F, 'out')} format={formatSumShort} />
+      <Kpi label={`Осталось ${pl}`} value={total(F, 'in') - total(F, 'out')} format={formatSumShort} />
+      <Kpi label="Сегодня ушло" value={total(T, 'out')} sub={`пришло ${formatSumShort(total(T, 'in'))}`} format={formatSumShort} big />
     </>
   )
 }
@@ -50,7 +49,7 @@ type Props = { period: Period; setPeriod: (p: Period) => void }
 
 export function PersonalCabinet({ period, setPeriod }: Props) {
   const { state, update } = useStore()
-  const money = useMoney()
+  const money = formatSum
   const [type, setType] = useState<EntryType>('out')
   const F = inPeriod(state.entries, period)
   const out = total(F, 'out')
@@ -99,7 +98,7 @@ export function PersonalCabinet({ period, setPeriod }: Props) {
             Пришло
           </button>
         </div>
-        <input className="in" name="sum" type="number" min="1" placeholder="Сколько $" required />
+        <input className="in" name="sum" type="number" min="1" placeholder="Сколько сум" required />
         <input className="in" name="who" list="who-list" placeholder={type === 'out' ? 'На кого (Маме, Себе…)' : 'От кого'} required />
         <input className="in" name="why" placeholder="За что (продукты, такси…)" />
         <button className="sell">Добавить</button>

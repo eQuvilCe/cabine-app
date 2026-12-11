@@ -10,9 +10,11 @@ type Props = {
   overrideKey?: OverrideKey
   big?: boolean
   sub?: string
+  /** Свой формат суммы (по умолчанию — выбранная валюта) */
+  format?: (v: number) => string
 }
 
-export function Kpi({ label, value, overrideKey, big, sub }: Props) {
+export function Kpi({ label, value, overrideKey, big, sub, format }: Props) {
   const { state, update } = useStore()
   const money = useMoney()
   const [editing, setEditing] = useState(false)
@@ -36,7 +38,7 @@ export function Kpi({ label, value, overrideKey, big, sub }: Props) {
         </form>
       ) : (
         <>
-          <b>{money(value)}</b>
+          <b>{(format ?? money)(value)}</b>
           {overrideKey && <Pencil label={label} onClick={() => setEditing(true)} />}
         </>
       )}

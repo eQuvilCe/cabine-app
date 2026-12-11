@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react'
-import { useMoney } from '../store'
 import type { Entry } from '../types'
-import { dayName, daysAgo, sumBy, today } from '../utils'
+import { dayName, daysAgo, formatSum, sumBy, today } from '../utils'
 
 /** Столбики «пришло / ушло» за последние 14 дней с подсказкой при наведении */
 export function DayChart({ entries }: { entries: Entry[] }) {
-  const money = useMoney()
+  const money = formatSum
   const box = useRef<HTMLDivElement>(null)
   const tip = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<number | null>(null)

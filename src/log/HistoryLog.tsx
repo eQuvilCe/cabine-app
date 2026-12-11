@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fetchHistory, type HistoryRow } from '../cloud'
 import { useMoney, useStore } from '../store'
+import { formatSum } from '../utils'
 
 const WHAT: Record<HistoryRow['tbl'], string> = {
   models: 'Кабина',
@@ -32,7 +33,7 @@ const FIELDS: Record<string, string> = {
   shop: 'Название магазина',
   rate: 'Курс',
 }
-const MONEY = new Set(['price', 'cost', 'revenue', 'sum'])
+const MONEY = new Set(['price', 'cost', 'revenue'])
 
 type Data = Record<string, unknown>
 
@@ -66,6 +67,7 @@ export function HistoryLog() {
 
   const show = (k: string, v: unknown) => {
     if (v == null || v === '') return '—'
+    if (k === 'sum' && typeof v === 'number') return formatSum(v)
     if (MONEY.has(k) && typeof v === 'number') return money(v)
     if (k === 'investorId') return investorName(v)
     if (k === 'type') return v === 'in' ? 'пришло' : 'ушло'

@@ -28,6 +28,11 @@ const compactSum = (x: number) => {
   return Math.round(x) + ' сум'
 }
 
+/** Личные расходы всегда в сумах: 54 000 сум */
+export const formatSum = (v: number) => (v < 0 ? '−' : '') + Math.abs(Math.round(v)).toLocaleString('ru-RU') + ' сум'
+/** То же коротко — для плиток сверху: 54 тыс сум */
+export const formatSumShort = (v: number) => (v < 0 ? '−' : '') + compactSum(Math.abs(v))
+
 export const formatMoney = (v: number, currency: Currency, rate: number) => {
   const sign = v < 0 ? '−' : ''
   if (currency === 'uzs') return sign + compactSum(Math.abs(v * rate))
