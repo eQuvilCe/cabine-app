@@ -45,6 +45,8 @@ type StoreValue = {
   undo: () => void
   signIn: (password: string) => Promise<boolean>
   signOut: () => void
+  /** Короткое уведомление внизу экрана */
+  notify: (text: string) => void
 }
 
 const StoreContext = createContext<StoreValue | null>(null)
@@ -177,7 +179,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const signOut = () => void sb?.auth.signOut()
 
   return (
-    <StoreContext.Provider value={{ state, status, update, toast, undo, signIn, signOut }}>{children}</StoreContext.Provider>
+    <StoreContext.Provider value={{ state, status, update, toast, undo, signIn, signOut, notify: (text) => showToast({ text }) }}>{children}</StoreContext.Provider>
   )
 }
 
