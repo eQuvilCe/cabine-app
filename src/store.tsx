@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Currency, State } from './types'
+import type { Currency, Entry, State } from './types'
 import { seed } from './seed'
 import { formatMoney } from './utils'
 import { fetchAll, save, sb, SHOP_EMAIL } from './cloud'
 
 const KEY = 'cabine-state-v1'
+const isTestEntry = (e: Entry) => e.why.trim().toLowerCase() === 'wer' && /zimga/i.test(e.who)
 const CUR_KEY = 'cabine-currency'
 
 /** Без Supabase всё хранится в браузере, как раньше */
@@ -76,7 +77,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
     try {
       const data = await fetchAll()
-      put({ ...data, currency: current.current.currency })
+      let s: State = { ...data, currency: current.current.currency }
+      // разовая чистка: пробная запись «wer» на OʻZIMGA
+      if (s.entries.some(isTestEntry)) {
+        const next = { ...s, entries: s.entries.filter((e) => !isTestEntry(e)) }
+        save(s, next).catch(() => {})
+        s = next
+      }
+      put(s)
       setStatus('ready')
     } catch {
       setStatus('error')

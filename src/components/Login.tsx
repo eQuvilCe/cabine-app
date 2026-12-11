@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useStore } from '../store'
+import { InstallButton } from './InstallButton'
 
 /** Вход по одному общему паролю магазина */
 export function Login() {
@@ -27,6 +28,7 @@ export function Login() {
         <button className="sell" disabled={busy}>
           {busy ? 'Проверяю…' : 'Войти'}
         </button>
+        <InstallButton />
       </form>
     </main>
   )

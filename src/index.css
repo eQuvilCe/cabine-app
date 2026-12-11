@@ -135,3 +135,4 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .hl li{margin:2px 0}.hl s{color:var(--mut)}
 .hl p{margin:4px 0 0}
 .hl.insert .top>b{color:var(--pos)}.hl.delete .top>b{color:var(--neg)}
+.inst{margin:12px 0 0}.inst .sell{min-height:42px;font-size:15px}.inst p{margin:8px 0 0;font-size:14px;color:#a9b1ba}.login .inst{margin:0}.login .inst .sell{width:100%;background:none;border:1px solid var(--line);color:var(--ink)}.login .inst p{color:var(--mut)}
